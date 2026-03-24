@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slop-o-Meter — Is Your Repo AI Slop?</title>
+  <meta name="description" content="Analyze any public GitHub repo and find out how much AI-generated slop it contains.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo" onclick="navigateTo('/')">slop<span>-o-</span>meter</div>
+      <nav>
+        <a href="#" onclick="event.preventDefault(); navigateTo('/')">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Landing Page ── -->
+  <main id="page-home">
+    <section class="hero">
+      <div class="container">
+        <h1>How much <span class="highlight">AI slop</span><br>is in your repo?</h1>
+        <p>Paste a public GitHub repo URL and we'll analyze it for telltale signs of AI-generated code, comments, and documentation.</p>
+        <form class="search-form" onsubmit="submitAnalysis(event)">
+          <input type="text" id="repo-input" placeholder="owner/repo or https://github.com/..." autocomplete="off" spellcheck="false">
+          <button type="submit" class="btn" id="analyze-btn">Analyze</button>
+        </form>
+        <div class="status-bar" id="status-bar"></div>
+      </div>
+    </section>
+
+    <section class="recent container" id="recent-section">
+      <h2>Recent Reports</h2>
+      <div class="recent-grid" id="recent-grid"></div>
+    </section>
+  </main>
+
+  <!-- ── Report Page ── -->
+  <main id="page-report" class="hidden">
+    <div class="container">
+      <div class="report-header">
+        <h2>Report for <span class="repo-name" id="report-repo-name"></span></h2>
+        <div class="report-meta" id="report-meta"></div>
+        <a class="share-link" id="share-link" onclick="copyShareLink(event)">Copy shareable link</a>
+      </div>
+
+      <div class="gauge-container">
+        <div class="gauge">
+          <svg viewBox="0 0 240 140">
+            <path d="M 20 130 A 100 100 0 0 1 220 130" fill="none" stroke="#2a2a3a" stroke-width="14" stroke-linecap="round" />
+            <path id="gauge-arc" d="M 20 130 A 100 100 0 0 1 220 130" fill="none" stroke="#6c5ce7" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 314" />
+          </svg>
+          <div class="gauge-score" id="gauge-score">0</div>
+        </div>
+      </div>
+      <div class="gauge-label" id="gauge-label">Slop Score</div>
+      <div class="gauge-summary" id="gauge-summary"></div>
+
+      <div class="categories" id="categories-grid"></div>
+
+      <div class="examples" id="examples-section">
+        <h3>Evidence</h3>
+        <div id="examples-list"></div>
+      </div>
+
+      <div style="text-align:center; margin: 40px 0;">
+        <form class="search-form" onsubmit="submitAnalysis(event)" style="max-width:480px; margin: 0 auto;">
+          <input type="text" id="repo-input-2" placeholder="Analyze another repo..." autocomplete="off" spellcheck="false">
+          <button type="submit" class="btn">Analyze</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Slop-o-Meter &mdash; AI slop detection for GitHub repos. Not affiliated with GitHub.</p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
